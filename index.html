@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task To-Do App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div>
+        <h1>Task To-Do</h1>
+        <p class="subtitle">Organize work, stay productive, and track progress.</p>
+      </div>
+      <label class="toggle-wrap" for="darkModeToggle">
+        <input id="darkModeToggle" type="checkbox" aria-label="Enable dark mode" />
+        <span class="slider"></span>
+        <span class="toggle-label">Dark Mode</span>
+      </label>
+    </header>
+
+    <section class="controls-card" aria-label="Task controls">
+      <form id="taskForm" class="task-form" autocomplete="off">
+        <input type="hidden" id="taskId" />
+
+        <label>
+          Task title
+          <input id="taskTitle" type="text" placeholder="Add new task" required maxlength="120" />
+        </label>
+
+        <label>
+          Due date
+          <input id="taskDue" type="date" />
+        </label>
+
+        <label>
+          Priority
+          <select id="taskPriority" required>
+            <option value="Low">Low</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="High">High</option>
+          </select>
+        </label>
+
+        <div class="button-row">
+          <button type="submit" id="submitButton">Add Task</button>
+          <button type="button" id="resetButton" class="secondary">Clear</button>
+        </div>
+      </form>
+
+      <div class="filters">
+        <div class="filter-group">
+          <label>
+            Filter
+            <select id="taskFilter">
+              <option value="all">All</option>
+              <option value="pending">Pending</option>
+              <option value="completed">Completed</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="filter-group">
+          <label>
+            Sort By
+            <select id="taskSort">
+              <option value="createdDesc">Newest</option>
+              <option value="createdAsc">Oldest</option>
+              <option value="dueAsc">Due date ↑</option>
+              <option value="dueDesc">Due date ↓</option>
+              <option value="priorityDesc">Priority ↑</option>
+              <option value="priorityAsc">Priority ↓</option>
+            </select>
+          </label>
+        </div>
+
+        <button id="exportCsv" class="secondary">Export CSV</button>
+      </div>
+    </section>
+
+    <section class="stats-card" aria-label="Dashboard statistics">
+      <p><strong id="totalCount">0</strong> tasks total</p>
+      <p><strong id="pendingCount">0</strong> pending</p>
+      <p><strong id="completedCount">0</strong> completed</p>
+    </section>
+
+    <section class="list-card" aria-label="Task list">
+      <ul id="taskList" class="task-list"></ul>
+    </section>
+
+    <footer class="footer">
+      Built with HTML, CSS, JavaScript. All data stored locally in browser storage.
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

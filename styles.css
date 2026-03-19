@@ -1,0 +1,237 @@
+:root {
+  --bg: #f4f7fb;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --card: #ffffff;
+  --border: #d1d5db;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --warning: #f59e0b;
+  --shadow: 0 8px 24px rgba(37, 99, 235, 0.08);
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+.app-shell {
+  width: min(100%, 960px);
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.app-header h1 {
+  margin: 0 0 0.25rem 0;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+}
+
+.controls-card,
+.stats-card,
+.list-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.task-form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.task-form label {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+
+.task-form input,
+.task-form select {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  width: 100%;
+  font-size: 0.95rem;
+}
+
+.button-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+button {
+  border: none;
+  border-radius: 8px;
+  padding: 0.65rem 0.9rem;
+  color: white;
+  background: var(--primary);
+  cursor: pointer;
+  font-weight: 700;
+  transition: background-color 0.2s ease;
+}
+
+button:hover {
+  background: var(--primary-hover);
+}
+
+button.secondary {
+  background: #6b7280;
+}
+
+.filters {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.filter-group {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.task-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.8rem;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding: 0.8rem 0;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+.task-item.complete {
+  background: #e5f7ea;
+  animation: taskFade 0.35s ease;
+}
+
+@keyframes taskFade {
+  from {opacity: 0.7; transform: translateY(-4px);} 
+  to {opacity: 1; transform: translateY(0);}  
+}
+
+.task-meta {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.task-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.task-actions button {
+  font-size: 0.78rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 6px;
+}
+
+.task-actions .badge {
+  border: 1px solid var(--border);
+  font-size: 0.75rem;
+  padding: 0.2rem 0.45rem;
+  border-radius: 6px;
+  color: #fff;
+}
+
+.priority-High { background: var(--danger); }
+.priority-Medium { background: var(--warning); }
+.priority-Low { background: var(--success); }
+
+.toggle-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.toggle-wrap .slider {
+  width: 46px;
+  height: 26px;
+  background-color: #ccc;
+  border-radius: 999px;
+  position: relative;
+}
+
+.toggle-wrap input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-wrap .slider::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 18px;
+  height: 18px;
+  background-color: white;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+}
+
+.toggle-wrap input:checked + .slider::before {
+  transform: translateX(20px);
+}
+
+.toggle-label { color: var(--muted); }
+
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.dark-mode {
+  --bg: #0f172a;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --card: #1e293b;
+  --border: #334155;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.36);
+}
+
+.dark-mode button.secondary { background: #475569; }
+
+@media (max-width: 720px) {
+  .app-shell { padding: 0.8rem; }
+  .task-item { grid-template-columns: auto 1fr; }
+  .task-actions { grid-column: 1 / -1; }
+  .controls-card, .stats-card, .list-card { padding: 0.85rem; }
+}
